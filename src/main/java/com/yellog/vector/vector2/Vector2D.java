@@ -1,12 +1,10 @@
 package com.yellog.vector.vector2;
 
-import com.yellog.vector.vector3.Vector3D;
-
 public class Vector2D extends Vector2<Double> implements Comparable<Vector2D> {
 	
 	public static final Vector2D vector0 = new Vector2D(0d, 0d);
 	
-	public Vector2D(Double x, Double y) {
+	public Vector2D(double x, double y) {
 		super(x, y);
 	}
 	
@@ -14,17 +12,17 @@ public class Vector2D extends Vector2<Double> implements Comparable<Vector2D> {
 		super(vec);
 	}
 	
-	public Vector2D addX(Double x) {
+	public Vector2D addX(double x) {
 		setX(getX() + x);
 		return this;
 	}
 	
-	public Vector2D addY(Double y) {
+	public Vector2D addY(double y) {
 		setY(getY() + y);
 		return this;
 	}
 	
-	public Vector2D add(Double x, Double y) {
+	public Vector2D add(double x, double y) {
 		return addX(x).addY(y);
 	}
 	
@@ -40,17 +38,17 @@ public class Vector2D extends Vector2<Double> implements Comparable<Vector2D> {
 		return addX(vec).addY(vec);
 	}
 	
-	public Vector2D subX(Double x) {
+	public Vector2D subX(double x) {
 		setX(getX() - x);
 		return this;
 	}
 	
-	public Vector2D subY(Double y) {
+	public Vector2D subY(double y) {
 		setY(getY() - y);
 		return this;
 	}
 	
-	public Vector2D sub(Double x, Double y) {
+	public Vector2D sub(double x, double y) {
 		return subX(x).subY(y);
 	}
 	
@@ -66,15 +64,15 @@ public class Vector2D extends Vector2<Double> implements Comparable<Vector2D> {
 		return subX(vec).subY(vec);
 	}
 	
-	public boolean moreX(Double x) {
+	public boolean moreX(double x) {
 		return getX() < x;
 	}
 	
-	public boolean moreY(Double y) {
+	public boolean moreY(double y) {
 		return getY() < y;
 	}
 	
-	public boolean more(Double x, Double y) {
+	public boolean more(double x, double y) {
 		return moreX(x) && moreY(y);
 	}
 	
@@ -90,15 +88,15 @@ public class Vector2D extends Vector2<Double> implements Comparable<Vector2D> {
 		return moreX(vec) && moreY(vec);
 	}
 	
-	public boolean lessX(Double x) {
+	public boolean lessX(double x) {
 		return getX() > x;
 	}
 	
-	public boolean lessY(Double y) {
+	public boolean lessY(double y) {
 		return getY() > y;
 	}
 	
-	public boolean less(Double x, Double y) {
+	public boolean less(double x, double y) {
 		return lessX(x) && lessY(y);
 	}
 	
@@ -114,31 +112,36 @@ public class Vector2D extends Vector2<Double> implements Comparable<Vector2D> {
 		return lessX(vec) && lessY(vec);
 	}
 	
-	public Double compareX(Double x) {
+	public double compareX(double x) {
 		return Math.abs(x - getX());
 	}
 	
-	public Double compareY(Double y) {
+	public double compareY(double y) {
 		return Math.abs(y - getY());
 	}
 	
-	public Vector2D compare(Double x, Double y) {
+	public Vector2D compare(double x, double y) {
 		return new Vector2D(compareX(x), compareY(y));
 	}
 	
-	public Double compareX(Vector2D vec) {
+	public double compareX(Vector2D vec) {
 		return compareX(vec.getX());
 	}
 	
-	public Double compareY(Vector2D vec) {
+	public double compareY(Vector2D vec) {
 		return compareY(vec.getY());
 	}
 	
 	public Vector2D compare(Vector2D vec) {
 		return new Vector2D(compareX(vec), compareY(vec));
 	}
-	
-	@Override
+
+    @Override
+    public Vector2D vector0() {
+        return new Vector2D(0, 0);
+    }
+
+    @Override
 	public int compareTo(Vector2D vec) {
 		var v = compare(vec);
 		return (int) (v.getX() + v.getY());

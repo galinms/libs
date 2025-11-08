@@ -4,7 +4,7 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 	
 	public static final Vector2F vector0 = new Vector2F(0F, 0F);
 	
-	public Vector2F(Float x, Float y) {
+	public Vector2F(float x, float y) {
 		super(x, y);
 	}
 	
@@ -12,17 +12,17 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		super(vec);
 	}
 	
-	public Vector2F addX(Float x) {
+	public Vector2F addX(float x) {
 		setX(getX() + x);
 		return this;
 	}
 	
-	public Vector2F addY(Float y) {
+	public Vector2F addY(float y) {
 		setY(getY() + y);
 		return this;
 	}
 	
-	public Vector2F add(Float x, Float y) {
+	public Vector2F add(float x, float y) {
 		return addX(x).addY(y);
 	}
 	
@@ -38,17 +38,17 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		return addX(vec).addY(vec);
 	}
 	
-	public Vector2F subX(Float x) {
+	public Vector2F subX(float x) {
 		setX(getX() - x);
 		return this;
 	}
 	
-	public Vector2F subY(Float y) {
+	public Vector2F subY(float y) {
 		setY(getY() - y);
 		return this;
 	}
 	
-	public Vector2F sub(Float x, Float y) {
+	public Vector2F sub(float x, float y) {
 		return subX(x).subY(y);
 	}
 	
@@ -64,15 +64,15 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		return subX(vec).subY(vec);
 	}
 	
-	public boolean moreX(Float x) {
+	public boolean moreX(float x) {
 		return getX() < x;
 	}
 	
-	public boolean moreY(Float y) {
+	public boolean moreY(float y) {
 		return getY() < y;
 	}
 	
-	public boolean more(Float x, Float y) {
+	public boolean more(float x, float y) {
 		return moreX(x) && moreY(y);
 	}
 	
@@ -88,15 +88,15 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		return moreX(vec) && moreY(vec);
 	}
 	
-	public boolean lessX(Float x) {
+	public boolean lessX(float x) {
 		return getX() > x;
 	}
 	
-	public boolean lessY(Float y) {
+	public boolean lessY(float y) {
 		return getY() > y;
 	}
 	
-	public boolean less(Float x, Float y) {
+	public boolean less(float x, float y) {
 		return lessX(x) && lessY(y);
 	}
 	
@@ -112,29 +112,34 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		return lessX(vec) && lessY(vec);
 	}
 	
-	public Float compareX(Float x) {
+	public float compareX(float x) {
 		return Math.abs(x - getX());
 	}
 	
-	public Float compareY(Float y) {
+	public float compareY(float y) {
 		return Math.abs(y - getY());
 	}
 	
-	public Vector2F compare(Float x, Float y) {
+	public Vector2F compare(float x, float y) {
 		return new Vector2F(compareX(x), compareY(y));
 	}
 	
-	public Float compareX(Vector2F vec) {
+	public float compareX(Vector2F vec) {
 		return compareX(vec.getX());
 	}
 	
-	public Float compareY(Vector2F vec) {
+	public float compareY(Vector2F vec) {
 		return compareY(vec.getY());
 	}
 	
 	public Vector2F compare(Vector2F vec) {
 		return new Vector2F(compareX(vec), compareY(vec));
 	}
+
+    @Override
+    public Vector2F vector0() {
+        return new Vector2F(0, 0);
+    }
 	
 	@Override
 	public int compareTo(Vector2F vec) {

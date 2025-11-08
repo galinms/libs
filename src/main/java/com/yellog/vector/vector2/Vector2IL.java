@@ -7,7 +7,7 @@ public class Vector2IL extends Vector2I {
 	private Vector2I limitX;
 	private Vector2I limitY;
 	
-	public Vector2IL(Integer x, Integer y, Vector2I limitX, Vector2I limitY) {
+	public Vector2IL(int x, int y, Vector2I limitX, Vector2I limitY) {
 		super(x, y);
 		setLimitX0(limitX);
 		setLimitY0(limitY);
@@ -17,7 +17,7 @@ public class Vector2IL extends Vector2I {
 		this(vec.getX(), vec.getY(), limitX, limitY);
 	}
 	
-	public Vector2IL(Integer x, Integer y) {
+	public Vector2IL(int x, int y) {
 		super(x, y);
 	}
 	

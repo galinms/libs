@@ -4,7 +4,7 @@ public class Vector2I extends Vector2<Integer> implements Comparable<Vector2I> {
 	
 	public static final Vector2I vector0 = new Vector2I(0, 0);
 	
-	public Vector2I(Integer x, Integer y) {
+	public Vector2I(int x, int y) {
 		super(x, y);
 	}
 	
@@ -12,17 +12,17 @@ public class Vector2I extends Vector2<Integer> implements Comparable<Vector2I> {
 		super(vec);
 	}
 	
-	public Vector2I addX(Integer x) {
+	public Vector2I addX(int x) {
 		setX(getX()+x);
 		return this;
 	}
 	
-	public Vector2I addY(Integer y) {
+	public Vector2I addY(int y) {
 		setY(getY()+y);
 		return this;
 	}
 	
-	public Vector2I add(Integer x, Integer y) {
+	public Vector2I add(int x, int y) {
 		return addX(x).addY(y);
 	}
 	
@@ -38,17 +38,17 @@ public class Vector2I extends Vector2<Integer> implements Comparable<Vector2I> {
 		return addX(vec).addY(vec);
 	}
 	
-	public Vector2I subX(Integer x) {
+	public Vector2I subX(int x) {
 		setX(getX()-x);
 		return this;
 	}
 	
-	public Vector2I subY(Integer y) {
+	public Vector2I subY(int y) {
 		setY(getY()-y);
 		return this;
 	}
 	
-	public Vector2I sub(Integer x, Integer y) {
+	public Vector2I sub(int x, int y) {
 		return subX(x).subY(y);
 	}
 	
@@ -64,15 +64,15 @@ public class Vector2I extends Vector2<Integer> implements Comparable<Vector2I> {
 		return subX(vec).subY(vec);
 	}
 	
-	public boolean moreX(Integer x) {
+	public boolean moreX(int x) {
 		return getX() < x;
 	}
 	
-	public boolean moreY(Integer y) {
+	public boolean moreY(int y) {
 		return getY() < y;
 	}
 	
-	public boolean more(Integer x, Integer y) {
+	public boolean more(int x, int y) {
 		return moreX(x) && moreY(y);
 	}
 	
@@ -88,15 +88,15 @@ public class Vector2I extends Vector2<Integer> implements Comparable<Vector2I> {
 		return moreX(vec) && moreY(vec);
 	}
 	
-	public boolean lessX(Integer x) {
+	public boolean lessX(int x) {
 		return getX() > x;
 	}
 	
-	public boolean lessY(Integer y) {
+	public boolean lessY(int y) {
 		return getY() > y;
 	}
 	
-	public boolean less(Integer x, Integer y) {
+	public boolean less(int x, int y) {
 		return lessX(x) && lessY(y);
 	}
 	
@@ -112,37 +112,42 @@ public class Vector2I extends Vector2<Integer> implements Comparable<Vector2I> {
 		return lessX(vec) && lessY(vec);
 	}
 	
-	public Integer compareX(Integer x) {
+	public int compareX(int x) {
 		return Math.abs(x-getX());
 	}
 	
-	public Integer compareY(Integer y) {
+	public int compareY(int y) {
 		return Math.abs(y-getY());
 	}
 	
-	public Vector2I compare(Integer x, Integer y) {
+	public Vector2I compare(int x, int y) {
 		return new Vector2I(compareX(x), compareY(y));
 	}
 	
-	public Integer compareX(Vector2I vec) {
+	public int compareX(Vector2I vec) {
 		return compareX(vec.getX());
 	}
 	
-	public Integer compareY(Vector2I vec) {
+	public int compareY(Vector2I vec) {
 		return compareY(vec.getY());
 	}
 	
 	public Vector2I compare(Vector2I vec) {
 		return new Vector2I(compareX(vec), compareY(vec));
 	}
-	
-	@Override
+
+    @Override
+    public Vector2I vector0() {
+        return new Vector2I(0, 0);
+    }
+
+    @Override
 	public int compareTo(Vector2I vec) {
 		var v = compare(vec);
 		return v.getX()+v.getY();
 	}
-	
-	@Override
+
+    @Override
 	public String toString() {
 		return "Vector2I{x = [" + getX() + "]; y = [" + getY() + "]}";
 	}

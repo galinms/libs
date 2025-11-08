@@ -7,7 +7,7 @@ public class Vector2DL extends Vector2D {
 	private Vector2D limitX;
 	private Vector2D limitY;
 	
-	public Vector2DL(Double x, Double y, Vector2D limitX, Vector2D limitY) {
+	public Vector2DL(double x, double y, Vector2D limitX, Vector2D limitY) {
 		super(x, y);
 		setLimitX0(limitX);
 		setLimitY0(limitY);
@@ -17,7 +17,7 @@ public class Vector2DL extends Vector2D {
 		this(vec.getX(), vec.getY(), limitX, limitY);
 	}
 	
-	public Vector2DL(Double x, Double y) {
+	public Vector2DL(double x, double y) {
 		super(x, y);
 	}
 	

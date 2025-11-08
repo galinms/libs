@@ -7,7 +7,7 @@ public class Vector2FL extends Vector2F {
 	private Vector2F limitX;
 	private Vector2F limitY;
 	
-	public Vector2FL(Float x, Float y, Vector2F limitX, Vector2F limitY) {
+	public Vector2FL(float x, float y, Vector2F limitX, Vector2F limitY) {
 		super(x, y);
 		setLimitX0(limitX);
 		setLimitY0(limitY);
@@ -17,7 +17,7 @@ public class Vector2FL extends Vector2F {
 		this(vec.getX(), vec.getY(), limitX, limitY);
 	}
 	
-	public Vector2FL(Float x, Float y) {
+	public Vector2FL(float x, float y) {
 		super(x, y);
 	}
 	

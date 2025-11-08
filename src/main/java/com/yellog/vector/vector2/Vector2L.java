@@ -4,7 +4,7 @@ public class Vector2L extends Vector2<Long> implements Comparable<Vector2L> {
 	
 	public static final Vector2L vector0 = new Vector2L(0L, 0L);
 	
-	public Vector2L(Long x, Long y) {
+	public Vector2L(long x, long y) {
 		super(x, y);
 	}
 	
@@ -12,17 +12,17 @@ public class Vector2L extends Vector2<Long> implements Comparable<Vector2L> {
 		super(vec);
 	}
 	
-	public Vector2L addX(Long x) {
+	public Vector2L addX(long x) {
 		setX(getX() + x);
 		return this;
 	}
 	
-	public Vector2L addY(Long y) {
+	public Vector2L addY(long y) {
 		setY(getY() + y);
 		return this;
 	}
 	
-	public Vector2L add(Long x, Long y) {
+	public Vector2L add(long x, long y) {
 		return addX(x).addY(y);
 	}
 	
@@ -38,17 +38,17 @@ public class Vector2L extends Vector2<Long> implements Comparable<Vector2L> {
 		return addX(vec).addY(vec);
 	}
 	
-	public Vector2L subX(Long x) {
+	public Vector2L subX(long x) {
 		setX(getX() - x);
 		return this;
 	}
 	
-	public Vector2L subY(Long y) {
+	public Vector2L subY(long y) {
 		setY(getY() - y);
 		return this;
 	}
 	
-	public Vector2L sub(Long x, Long y) {
+	public Vector2L sub(long x, long y) {
 		return subX(x).subY(y);
 	}
 	
@@ -64,15 +64,15 @@ public class Vector2L extends Vector2<Long> implements Comparable<Vector2L> {
 		return subX(vec).subY(vec);
 	}
 	
-	public boolean moreX(Long x) {
+	public boolean moreX(long x) {
 		return getX() < x;
 	}
 	
-	public boolean moreY(Long y) {
+	public boolean moreY(long y) {
 		return getY() < y;
 	}
 	
-	public boolean more(Long x, Long y) {
+	public boolean more(long x, long y) {
 		return moreX(x) && moreY(y);
 	}
 	
@@ -88,15 +88,15 @@ public class Vector2L extends Vector2<Long> implements Comparable<Vector2L> {
 		return moreX(vec) && moreY(vec);
 	}
 	
-	public boolean lessX(Long x) {
+	public boolean lessX(long x) {
 		return getX() > x;
 	}
 	
-	public boolean lessY(Long y) {
+	public boolean lessY(long y) {
 		return getY() > y;
 	}
 	
-	public boolean less(Long x, Long y) {
+	public boolean less(long x, long y) {
 		return lessX(x) && lessY(y);
 	}
 	
@@ -112,29 +112,34 @@ public class Vector2L extends Vector2<Long> implements Comparable<Vector2L> {
 		return lessX(vec) && lessY(vec);
 	}
 	
-	public Long compareX(Long x) {
+	public long compareX(long x) {
 		return Math.abs(x - getX());
 	}
 	
-	public Long compareY(Long y) {
+	public long compareY(long y) {
 		return Math.abs(y - getY());
 	}
 	
-	public Vector2L compare(Long x, Long y) {
+	public Vector2L compare(long x, long y) {
 		return new Vector2L(compareX(x), compareY(y));
 	}
 	
-	public Long compareX(Vector2L vec) {
+	public long compareX(Vector2L vec) {
 		return compareX(vec.getX());
 	}
 	
-	public Long compareY(Vector2L vec) {
+	public long compareY(Vector2L vec) {
 		return compareY(vec.getY());
 	}
 	
 	public Vector2L compare(Vector2L vec) {
 		return new Vector2L(compareX(vec), compareY(vec));
 	}
+
+    @Override
+    public Vector2L vector0() {
+        return new Vector2L(0, 0);
+    }
 	
 	@Override
 	public int compareTo(Vector2L vec) {

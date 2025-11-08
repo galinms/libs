@@ -4,7 +4,7 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 	
 	public static final Vector3D vector0 = new Vector3D(0d, 0d, 0d);
 	
-	public Vector3D(Double x, Double y, Double z) {
+	public Vector3D(double x, double y, double z) {
 		super(x, y, z);
 	}
 	
@@ -12,22 +12,22 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 		super(vec);
 	}
 	
-	public Vector3D addX(Double x) {
+	public Vector3D addX(double x) {
 		setX(getX() + x);
 		return this;
 	}
 	
-	public Vector3D addY(Double y) {
+	public Vector3D addY(double y) {
 		setY(getY() + y);
 		return this;
 	}
 	
-	public Vector3D addZ(Double z) {
+	public Vector3D addZ(double z) {
 		setZ(getZ() + z);
 		return this;
 	}
 	
-	public Vector3D add(Double x, Double y, Double z) {
+	public Vector3D add(double x, double y, double z) {
 		return addX(x).addY(y).addZ(z);
 	}
 	
@@ -47,22 +47,22 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 		return addX(vec).addY(vec).addZ(vec);
 	}
 	
-	public Vector3D subX(Double x) {
+	public Vector3D subX(double x) {
 		setX(getX() - x);
 		return this;
 	}
 	
-	public Vector3D subY(Double y) {
+	public Vector3D subY(double y) {
 		setY(getY() - y);
 		return this;
 	}
 	
-	public Vector3D subZ(Double z) {
+	public Vector3D subZ(double z) {
 		setZ(getZ() - z);
 		return this;
 	}
 	
-	public Vector3D sub(Double x, Double y, Double z) {
+	public Vector3D sub(double x, double y, double z) {
 		return subX(x).subY(y).subZ(z);
 	}
 	
@@ -82,19 +82,19 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 		return subX(vec).subY(vec).subZ(vec);
 	}
 	
-	public boolean moreX(Double x) {
+	public boolean moreX(double x) {
 		return getX() < x;
 	}
 	
-	public boolean moreY(Double y) {
+	public boolean moreY(double y) {
 		return getY() < y;
 	}
 	
-	public boolean moreZ(Double z) {
+	public boolean moreZ(double z) {
 		return getZ() < z;
 	}
 	
-	public boolean more(Double x, Double y, Double z) {
+	public boolean more(double x, double y, double z) {
 		return moreX(x) && moreY(y) && moreZ(z);
 	}
 	
@@ -114,19 +114,19 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 		return moreX(vec) && moreY(vec) && moreZ(vec);
 	}
 	
-	public boolean lessX(Double x) {
+	public boolean lessX(double x) {
 		return getX() > x;
 	}
 	
-	public boolean lessY(Double y) {
+	public boolean lessY(double y) {
 		return getY() > y;
 	}
 	
-	public boolean lessZ(Double z) {
+	public boolean lessZ(double z) {
 		return getZ() > z;
 	}
 	
-	public boolean less(Double x, Double y, Double z) {
+	public boolean less(double x, double y, double z) {
 		return lessX(x) && lessY(y) && lessZ(z);
 	}
 	
@@ -146,31 +146,31 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 		return lessX(vec) && lessY(vec) && lessZ(vec);
 	}
 	
-	public Double compareX(Double x) {
+	public double compareX(double x) {
 		return Math.abs(x - getX());
 	}
 	
-	public Double compareY(Double y) {
+	public double compareY(double y) {
 		return Math.abs(y - getY());
 	}
 	
-	public Double compareZ(Double z) {
+	public double compareZ(double z) {
 		return Math.abs(z - getZ());
 	}
 	
-	public Vector3D compare(Double x, Double y, Double z) {
+	public Vector3D compare(double x, double y, double z) {
 		return new Vector3D(compareX(x), compareY(y), compareZ(z));
 	}
 	
-	public Double compareX(Vector3D vec) {
+	public double compareX(Vector3D vec) {
 		return compareX(vec.getX());
 	}
 	
-	public Double compareY(Vector3D vec) {
+	public double compareY(Vector3D vec) {
 		return compareY(vec.getY());
 	}
 	
-	public Double compareZ(Vector3D vec) {
+	public double compareZ(Vector3D vec) {
 		return compareZ(vec.getZ());
 	}
 	

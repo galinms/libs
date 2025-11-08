@@ -7,7 +7,7 @@ public class Vector2LL extends Vector2L {
 	private Vector2L limitX;
 	private Vector2L limitY;
 	
-	public Vector2LL(Long x, Long y, Vector2L limitX, Vector2L limitY) {
+	public Vector2LL(long x, long y, Vector2L limitX, Vector2L limitY) {
 		super(x, y);
 		setLimitX0(limitX);
 		setLimitY0(limitY);
@@ -17,7 +17,7 @@ public class Vector2LL extends Vector2L {
 		this(vec.getX(), vec.getY(), limitX, limitY);
 	}
 	
-	public Vector2LL(Long x, Long y) {
+	public Vector2LL(long x, long y) {
 		super(x, y);
 	}
 	
