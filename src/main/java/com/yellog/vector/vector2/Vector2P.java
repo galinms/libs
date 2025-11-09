@@ -88,10 +88,6 @@ public class Vector2P<T, P> {
         return vec.equals(getX(), getY());
     }
 
-    public static Vector2P vector0() {
-        return new Vector2P<>(null, null);
-    }
-
     @Override
     public int hashCode() {
         return getX().hashCode() + getY().hashCode();

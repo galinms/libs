@@ -1,9 +1,7 @@
 package com.yellog.vector.vector2;
 
 public class Vector2D extends Vector2<Double> implements Comparable<Vector2D> {
-	
-	public static final Vector2D vector0 = new Vector2D(0d, 0d);
-	
+
 	public Vector2D(double x, double y) {
 		super(x, y);
 	}

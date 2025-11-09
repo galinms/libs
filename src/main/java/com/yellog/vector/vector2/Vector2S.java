@@ -110,8 +110,7 @@ public class Vector2S extends Vector2<String> implements Comparable<Vector2S> {
 		return new Vector2I(compareX(vec), compareY(vec));
 	}
 
-    @Override
-    public Vector2S vector0() {
+    public static Vector2S vector0() {
         return new Vector2S("", "");
     }
 	

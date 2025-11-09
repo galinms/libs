@@ -1,8 +1,10 @@
 package com.yellog.vector.vector2;
 
 public class Vector2I extends Vector2<Integer> implements Comparable<Vector2I> {
-	
-	public static final Vector2I vector0 = new Vector2I(0, 0);
+
+    public static void main(String[] args) {
+        System.out.println(vector0());
+    }
 	
 	public Vector2I(int x, int y) {
 		super(x, y);
