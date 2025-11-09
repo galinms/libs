@@ -136,8 +136,7 @@ public class Vector2L extends Vector2<Long> implements Comparable<Vector2L> {
 		return new Vector2L(compareX(vec), compareY(vec));
 	}
 
-    @Override
-    public Vector2L vector0() {
+    public static Vector2L vector0() {
         return new Vector2L(0, 0);
     }
 	

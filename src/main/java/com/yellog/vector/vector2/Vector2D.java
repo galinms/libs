@@ -136,8 +136,7 @@ public class Vector2D extends Vector2<Double> implements Comparable<Vector2D> {
 		return new Vector2D(compareX(vec), compareY(vec));
 	}
 
-    @Override
-    public Vector2D vector0() {
+    public static Vector2D vector0() {
         return new Vector2D(0, 0);
     }
 

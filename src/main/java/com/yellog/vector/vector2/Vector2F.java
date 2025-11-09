@@ -136,8 +136,7 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		return new Vector2F(compareX(vec), compareY(vec));
 	}
 
-    @Override
-    public Vector2F vector0() {
+    public static Vector2F vector0() {
         return new Vector2F(0, 0);
     }
 	

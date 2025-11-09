@@ -88,7 +88,7 @@ public class Vector2<T> {
         return vec.equals(getX(), getY());
     }
 
-    public Vector2<T> vector0() {
+    public static Vector2 vector0() {
         return new Vector2<>(null, null);
     }
 
