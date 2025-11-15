@@ -4,12 +4,12 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 
-public final class Files {
+public final class EFiles {
 
-    private Files() {
+    private EFiles() {
     }
 
-    public static Class<?> mainClass = Files.class;
+    public static Class<?> mainClass = EFiles.class;
 
     public static String getProjectPath() {
         return new File(mainClass.getProtectionDomain().getCodeSource().getLocation().getPath()).getParent() + "\\";
@@ -20,7 +20,7 @@ public final class Files {
     }
 
     public static URL getProjectFileAsURL(String both) {
-        return Thread.currentThread().getContextClassLoader().getResource(both);
+        return EFiles.class.getResource("/" + both);
     }
 
     public static File getProjectFile(String path, String name) {

@@ -1,19 +1,20 @@
 package com.yellog;
 
+import java.io.File;
 import java.io.IOException;
 
-public class File extends java.io.File {
+public class EFile extends File {
 	
-	public File(String fileName) {
-		super(Files.getProjectPath() + fileName);
+	public EFile(String fileName) {
+		super(EFiles.getProjectPath() + fileName);
 		create();
 	}
 	
-	public File(String parent, String child) {
+	public EFile(String parent, String child) {
 		this(parent + "\\" + child);
 	}
 	
-	private File create() {
+	private EFile create() {
 		if (!this.exists()) {
 			try {
 				super.createNewFile();
