@@ -1,16 +1,16 @@
-package com.yellog.vector.vector2;
+package com.yellog.point.point2;
 
-public class Vector2<T> {
+public class Point2P<T, P> {
 
     private T x;
-    private T y;
+    private P y;
 
-    public Vector2(T x, T y) {
+    public Point2P(T x, P y) {
         setX0(x);
         setY0(y);
     }
 
-    public Vector2(Vector2<T> vec) {
+    public Point2P(Point2P<T, P> vec) {
         this(vec.getX(), vec.getY());
     }
 
@@ -22,11 +22,11 @@ public class Vector2<T> {
         this.x = x;
     }
 
-    protected T getY0() {
+    protected P getY0() {
         return y;
     }
 
-    protected void setY0(T y) {
+    protected void setY0(P y) {
         this.y = y;
     }
 
@@ -34,33 +34,33 @@ public class Vector2<T> {
         return getX0();
     }
 
-    public Vector2<T> setX(T x) {
+    public Point2P<T, P> setX(T x) {
         setX0(x);
         return this;
     }
 
-    public Vector2<T> setX(Vector2<T> vec) {
+    public Point2P<T, P> setX(Point2P<T, P> vec) {
         return setX(vec.getX());
     }
 
-    public T getY() {
+    public P getY() {
         return getY0();
     }
 
-    public Vector2<T> setY(T y) {
+    public Point2P<T, P> setY(P y) {
         setY0(y);
         return this;
     }
 
-    public Vector2<T> setY(Vector2<T> vec) {
+    public Point2P<T, P> setY(Point2P<T, P> vec) {
         return setY(vec.getY());
     }
 
-    public Vector2<T> set(T x, T y) {
+    public Point2P<T, P> set(T x, P y) {
         return setX(x).setY(y);
     }
 
-    public Vector2<T> set(Vector2<T> vec) {
+    public Point2P<T, P> set(Point2P<T, P> vec) {
         return setX(vec).setY(vec);
     }
 
@@ -68,23 +68,23 @@ public class Vector2<T> {
         return this.getX() == x;
     }
 
-    public boolean equalsY(T y) {
+    public boolean equalsY(P y) {
         return this.getY() == y;
     }
 
-    public boolean equalsX(Vector2<T> vec) {
+    public boolean equalsX(Point2P<T, P> vec) {
         return vec.equalsX(getX());
     }
 
-    public boolean equalsY(Vector2<T> vec) {
+    public boolean equalsY(Point2P<T, P> vec) {
         return vec.equalsY(getY());
     }
 
-    public boolean equals(T x, T y) {
+    public boolean equals(T x, P y) {
         return equalsX(x) && equalsY(y);
     }
 
-    public boolean equals(Vector2<T> vec) {
+    public boolean equals(Point2P<T, P> vec) {
         return vec.equals(getX(), getY());
     }
 
@@ -95,6 +95,6 @@ public class Vector2<T> {
 
     @Override
     public String toString() {
-        return "Vector2{x = [" + getX().toString() + "]; y = [" + getY().toString() + "]}";
+        return "Point2{x = [" + getX().toString() + "]; y = [" + getY().toString() + "]}";
     }
 }

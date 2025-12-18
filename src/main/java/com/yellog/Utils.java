@@ -1,7 +1,7 @@
 package com.yellog;
 
-import com.yellog.vector.vector2.Vector2D;
-import com.yellog.vector.vector2.Vector2I;
+import com.yellog.point.point2.Point2D;
+import com.yellog.point.point2.Point2I;
 
 import java.util.Iterator;
 
@@ -10,43 +10,47 @@ public final class Utils {
     Utils() {
     }
 
-    public static double cast(double num, Vector2D scale1, Vector2D scale2) {
+    public static boolean xEquals(Object o1, Object o2, Object o3, Object o4) {
+        return (o1 == o3 && o2 == o4) || (o1 == o4 && o2 == o3);
+    }
+
+    public static double cast(double num, Point2D scale1, Point2D scale2) {
         num = limit(num, scale1);
         return limit(castWithoutLimit(num, scale1, scale2), scale2);
     }
 
-    public static double cast(int num, Vector2I scale1, Vector2I scale2) {
+    public static double cast(int num, Point2I scale1, Point2I scale2) {
         num = limit(num, scale1);
         return limit(castWithoutLimit(num, scale1, scale2), scale2);
     }
 
-    public static double castWithoutLimit(double num, Vector2D scale1, Vector2D scale2) {
+    public static double castWithoutLimit(double num, Point2D scale1, Point2D scale2) {
         return ((num - scale1.getX()) / (scale1.getY() - scale1.getX())) * (scale2.getY() - scale2.getX()) + scale2.getX();
     }
 
-    public static int castWithoutLimit(int num, Vector2I scale1, Vector2I scale2) {
+    public static int castWithoutLimit(int num, Point2I scale1, Point2I scale2) {
         return ((num - scale1.getX()) / (scale1.getY() - scale1.getX())) * (scale2.getY() - scale2.getX()) + scale2.getX();
     }
 
-    public static double limit(double num, Vector2D limit) {
+    public static double limit(double num, Point2D limit) {
         if (limit.getX() > limit.getY()) return num;
         if (limit.lessX(num)) return limit.getX();
         if (limit.moreY(num)) return limit.getY();
         return num;
     }
 
-    public static int limit(int num, Vector2I limit) {
+    public static int limit(int num, Point2I limit) {
         if (limit.getX() > limit.getY()) return num;
         if (limit.lessX(num)) return limit.getX();
         if (limit.moreY(num)) return limit.getY();
         return num;
     }
 
-    public static void limit(Vector2I vector, Vector2I limitX, Vector2I limitY) {
+    public static void limit(Point2I vector, Point2I limitX, Point2I limitY) {
         vector.setX(limit(vector.getX(), limitX)).setY(limit(vector.getY(), limitY));
     }
 
-    public static void limit(Vector2D vector, Vector2D limitX, Vector2D limitY) {
+    public static void limit(Point2D vector, Point2D limitX, Point2D limitY) {
         vector.setX(limit(vector.getX(), limitX)).setY(limit(vector.getY(), limitY));
     }
 

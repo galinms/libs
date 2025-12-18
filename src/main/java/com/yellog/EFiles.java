@@ -2,6 +2,7 @@ package com.yellog;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
 
 public final class EFiles {
@@ -20,7 +21,15 @@ public final class EFiles {
     }
 
     public static URL getProjectFileAsURL(String both) {
-        return EFiles.class.getResource("/" + both);
+        return mainClass.getResource("/" + both);
+    }
+
+    public static InputStream getProjectFileAsStream(String path, String name) {
+        return getProjectFileAsStream(path + "/" + name);
+    }
+
+    public static InputStream getProjectFileAsStream(String both) {
+        return mainClass.getResourceAsStream("/" + both);
     }
 
     public static File getProjectFile(String path, String name) {

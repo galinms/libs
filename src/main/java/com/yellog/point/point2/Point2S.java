@@ -1,40 +1,40 @@
-package com.yellog.vector.vector2;
+package com.yellog.point.point2;
 
-public class Vector2S extends Vector2<String> implements Comparable<Vector2S> {
+public class Point2S extends Point2<String> implements Comparable<Point2S> {
 	
-	public static final Vector2S vector0 = new Vector2S("", "");
+	public static final Point2S Point0 = new Point2S("", "");
 	
-	public Vector2S(String x, String y) {
+	public Point2S(String x, String y) {
 		super(x, y);
 	}
 	
-	public Vector2S(Vector2<String> vec) {
+	public Point2S(Point2<String> vec) {
 		super(vec);
 	}
 	
-	public Vector2S addX(String x) {
+	public Point2S addX(String x) {
 		setX(getX() + x);
 		return this;
 	}
 	
-	public Vector2S addY(String y) {
+	public Point2S addY(String y) {
 		setY(getY() + y);
 		return this;
 	}
 	
-	public Vector2S add(String x, String y) {
+	public Point2S add(String x, String y) {
 		return addX(x).addY(y);
 	}
 	
-	public Vector2S addX(Vector2S vec) {
+	public Point2S addX(Point2S vec) {
 		return addX(vec.getX());
 	}
 	
-	public Vector2S addY(Vector2S vec) {
+	public Point2S addY(Point2S vec) {
 		return addY(vec.getY());
 	}
 	
-	public Vector2S add(Vector2S vec) {
+	public Point2S add(Point2S vec) {
 		return addX(vec).addY(vec);
 	}
 	
@@ -50,15 +50,15 @@ public class Vector2S extends Vector2<String> implements Comparable<Vector2S> {
 		return moreX(x) && moreY(y);
 	}
 	
-	public boolean moreX(Vector2S vec) {
+	public boolean moreX(Point2S vec) {
 		return moreX(vec.getX());
 	}
 	
-	public boolean moreY(Vector2S vec) {
+	public boolean moreY(Point2S vec) {
 		return moreY(vec.getY());
 	}
 	
-	public boolean more(Vector2S vec) {
+	public boolean more(Point2S vec) {
 		return moreX(vec) && moreY(vec);
 	}
 	
@@ -74,15 +74,15 @@ public class Vector2S extends Vector2<String> implements Comparable<Vector2S> {
 		return lessX(x) && lessY(y);
 	}
 	
-	public boolean lessX(Vector2S vec) {
+	public boolean lessX(Point2S vec) {
 		return lessX(vec.getX());
 	}
 	
-	public boolean lessY(Vector2S vec) {
+	public boolean lessY(Point2S vec) {
 		return lessY(vec.getY());
 	}
 	
-	public boolean less(Vector2S vec) {
+	public boolean less(Point2S vec) {
 		return lessX(vec) && lessY(vec);
 	}
 	
@@ -94,34 +94,34 @@ public class Vector2S extends Vector2<String> implements Comparable<Vector2S> {
 		return y.compareTo(getY());
 	}
 	
-	public Vector2I compare(String x, String y) {
-		return new Vector2I(compareX(x), compareY(y));
+	public Point2I compare(String x, String y) {
+		return new Point2I(compareX(x), compareY(y));
 	}
 	
-	public int compareX(Vector2S vec) {
+	public int compareX(Point2S vec) {
 		return compareX(vec.getX());
 	}
 	
-	public int compareY(Vector2S vec) {
+	public int compareY(Point2S vec) {
 		return compareY(vec.getY());
 	}
 	
-	public Vector2I compare(Vector2S vec) {
-		return new Vector2I(compareX(vec), compareY(vec));
+	public Point2I compare(Point2S vec) {
+		return new Point2I(compareX(vec), compareY(vec));
 	}
 
-    public static Vector2S vector0() {
-        return new Vector2S("", "");
+    public static Point2S point0() {
+        return new Point2S("", "");
     }
 	
 	@Override
-	public int compareTo(Vector2S vec) {
+	public int compareTo(Point2S vec) {
 		var v = compare(vec);
 		return v.getX() + v.getY();
 	}
 	
 	@Override
 	public String toString() {
-		return "Vector2S{x = [" + getX() + "]; y = [" + getY() + "]}";
+		return "Point2S{x = [" + getX() + "]; y = [" + getY() + "]}";
 	}
 }

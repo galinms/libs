@@ -1,20 +1,20 @@
-package com.yellog.vector.vector3;
+package com.yellog.point.vector3;
 
 import java.util.Objects;
 
-public class Vector3 <T> {
+public class Point3<T> {
 	
 	private T x;
 	private T y;
 	private T z;
 	
-	public Vector3(T x, T y, T z) {
+	public Point3(T x, T y, T z) {
 		setX0(x);
 		setY0(y);
 		setZ0(z);
 	}
 	
-	public Vector3(Vector3<T> vec) {
+	public Point3(Point3<T> vec) {
 		this(vec.getX(), vec.getY(), vec.getZ());
 	}
 	
@@ -46,12 +46,12 @@ public class Vector3 <T> {
 		return getX0();
 	}
 	
-	public Vector3<T> setX(T x) {
+	public Point3<T> setX(T x) {
 		setX0(x);
 		return this;
 	}
 	
-	public Vector3<T> setX(Vector3<T> vec) {
+	public Point3<T> setX(Point3<T> vec) {
 		return setX(vec.getX());
 	}
 	
@@ -59,12 +59,12 @@ public class Vector3 <T> {
 		return getY0();
 	}
 	
-	public Vector3<T> setY(T y) {
+	public Point3<T> setY(T y) {
 		setY0(y);
 		return this;
 	}
 	
-	public Vector3<T> setY(Vector3<T> vec) {
+	public Point3<T> setY(Point3<T> vec) {
 		return setY(vec.getY());
 	}
 	
@@ -72,20 +72,20 @@ public class Vector3 <T> {
 		return getZ0();
 	}
 	
-	public Vector3<T> setZ(T z) {
+	public Point3<T> setZ(T z) {
 		setZ0(z);
 		return this;
 	}
 	
-	public Vector3<T> setZ(Vector3<T> vec) {
+	public Point3<T> setZ(Point3<T> vec) {
 		return setZ(vec.getZ());
 	}
 	
-	public Vector3<T> set(T x, T y, T z) {
+	public Point3<T> set(T x, T y, T z) {
 		return setX(x).setY(y).setZ(z);
 	}
 	
-	public Vector3<T> set(Vector3<T> vec) {
+	public Point3<T> set(Point3<T> vec) {
 		return setX(vec).setY(vec).setZ(vec);
 	}
 	
@@ -101,15 +101,15 @@ public class Vector3 <T> {
 		return Objects.equals(z, getZ());
 	}
 	
-	public boolean equalsX(Vector3<T> vec) {
+	public boolean equalsX(Point3<T> vec) {
 		return vec.equalsX(x);
 	}
 	
-	public boolean equalsY(Vector3<T> vec) {
+	public boolean equalsY(Point3<T> vec) {
 		return vec.equalsY(y);
 	}
 	
-	public boolean equalsZ(Vector3<T> vec) {
+	public boolean equalsZ(Point3<T> vec) {
 		return vec.equalsZ(z);
 	}
 	
@@ -117,7 +117,7 @@ public class Vector3 <T> {
 		return equalsX(x) && equalsY(y) && equalsZ(z);
 	}
 	
-	public boolean equals(Vector3<T> vec) {
+	public boolean equals(Point3<T> vec) {
 		return vec.equals(x, y, z);
 	}
 	
@@ -128,6 +128,6 @@ public class Vector3 <T> {
 	
 	@Override
 	public String toString() {
-		return "Vector3{x = [" + x + "]; y = [" + y + "]; z = [" + z + "]}";
+		return "Point3{x = [" + x + "]; y = [" + y + "]; z = [" + z + "]}";
 	}
 }

@@ -1,67 +1,65 @@
-package com.yellog.vector.vector2;
+package com.yellog.point.point2;
 
-public class Vector2FL extends Vector2F {
+public class Point2IL extends Point2I {
 	
-	public static final Vector2FL vector0 = new Vector2FL(0F, 0F);
+	private Point2I limitX;
+	private Point2I limitY;
 	
-	private Vector2F limitX;
-	private Vector2F limitY;
-	
-	public Vector2FL(float x, float y, Vector2F limitX, Vector2F limitY) {
+	public Point2IL(int x, int y, Point2I limitX, Point2I limitY) {
 		super(x, y);
 		setLimitX0(limitX);
 		setLimitY0(limitY);
 	}
 	
-	public Vector2FL(Vector2FL vec, Vector2F limitX, Vector2F limitY) {
+	public Point2IL(Point2IL vec, Point2I limitX, Point2I limitY) {
 		this(vec.getX(), vec.getY(), limitX, limitY);
 	}
 	
-	public Vector2FL(float x, float y) {
+	public Point2IL(int x, int y) {
 		super(x, y);
 	}
 	
-	public Vector2FL(Vector2FL vec) {
+	public Point2IL(Point2IL vec) {
 		this(vec.getX(), vec.getY(), vec.getLimitX(), vec.getLimitY());
 	}
 	
-	public Vector2F getLimitX() {
-		return new Vector2F(getLimitX0());
+	public Point2I getLimitX() {
+		return new Point2I(getLimitX0());
 	}
 	
-	public Vector2FL setLimitX(Vector2F limit) {
+	public Point2IL setLimitX(Point2I limit) {
 		setLimitX0(limit);
 		return this;
 	}
 	
-	public Vector2F getLimitY() {
-		return new Vector2F(getLimitY0());
+	public Point2I getLimitY() {
+		return new Point2I(getLimitY0());
 	}
 	
-	public Vector2FL setLimitY(Vector2F limit) {
+	public Point2IL setLimitY(Point2I limit) {
 		setLimitY0(limit);
 		return this;
 	}
 	
-	protected Vector2F getLimitX0() {
-		if (limitX == null) limitX = new Vector2F(vector0);
+	protected Point2I getLimitX0() {
+		if (limitX == null) limitX = new Point2I(point0());
 		return limitX;
 	}
 	
-	protected void setLimitX0(Vector2F limit) {
+	protected void setLimitX0(Point2I limit) {
 		this.getLimitX0().set(limit);
-		if (getLimitX0().getX() > getLimitX0().getY()) getLimitX0().set(vector0);
+		if (getLimitX0().getX() > getLimitX0().getY()) getLimitX0().set(point0());
 		this.setX0(getX());
 	}
 	
-	protected Vector2F getLimitY0() {
-		if (limitY == null) limitY = new Vector2F(vector0);
+	protected Point2I getLimitY0() {
+		if (limitY == null) limitY = new Point2I(point0());
 		return limitY;
 	}
 	
-	protected void setLimitY0(Vector2F limit) {
+	protected void setLimitY0(Point2I limit) {
 		this.getLimitY0().set(limit);
-		if (getLimitY0().getX() > getLimitY0().getY()) getLimitY0().set(vector0);
+		if (getLimitY0().getX() > getLimitY0().getY()) getLimitY0().set(point0());
 		this.setY0(getY());
 	}
 	
@@ -74,57 +72,61 @@ public class Vector2FL extends Vector2F {
 	}
 	
 	@Override
-	protected void setX0(Float x) {
+	protected void setX0(Integer x) {
 		if (!limitedX()) super.setX0(x);
 		else if (getLimitX().moreX(x) && getLimitX().lessY(x)) super.setX0(x);
 		else super.setX0(getLimitX().getX());
 	}
 	
 	@Override
-	protected void setY0(Float y) {
+	protected void setY0(Integer y) {
 		if (!limitedX()) super.setY0(y);
 		else if (getLimitY().moreX(y) && getLimitY().lessY(y)) super.setY0(y);
 		else super.setY0(getLimitY().getX());
 	}
 	
-	public boolean equalsLimitX(Vector2F limit) {
+	public boolean equalsLimitX(Point2I limit) {
 		return this.getLimitX().equals(limit);
 	}
 	
-	public boolean equalsLimitY(Vector2F limit) {
+	public boolean equalsLimitY(Point2I limit) {
 		return this.getLimitY().equals(limit);
 	}
 	
-	public boolean equalsLimit(Vector2F limitX, Vector2F limitY) {
+	public boolean equalsLimit(Point2I limitX, Point2I limitY) {
 		return equalsLimitX(limitX) && equalsLimitY(limitY);
 	}
 	
-	public boolean equalsLimit(Vector2FL limit) {
+	public boolean equalsLimit(Point2IL limit) {
 		return equalsLimit(limit.getLimitX(), limit.getLimitY());
 	}
 	
-	public boolean equals(Vector2FL vec) {
+	public boolean equals(Point2IL vec) {
 		return equalsX(vec) && equalsY(vec) && equalsLimit(vec);
 	}
 	
 	@Override
 	public boolean equals(Object o) {
 		if (o == null) return false;
-		if (o instanceof Vector2FL vec) return equals(vec);
+		if (o instanceof Point2IL vec) return equals(vec);
 		return false;
 	}
 	
 	@Override
 	public int hashCode() {
-		return Float.hashCode(getX()) + Float.hashCode(getY()) + getLimitX().hashCode() + getLimitY().hashCode();
+		return getX() + getY() + getLimitX().hashCode() + getLimitY().hashCode();
 	}
-	
+
+    public static Point2IL point0() {
+        return new Point2IL(0, 0);
+    }
+
 	@Override
 	public String toString() {
 		String x = "x = [" + getX() + "]";
 		if (limitedX()) x += "([" + getLimitX().getX() + "];[" + getLimitX().getY() + "])";
 		String y = "y = [" + getY() + "]";
 		if (limitedY()) y += "([" + getLimitY().getX() + "];[" + getLimitY().getY() + "])";
-		return "Vector2FL{" + x + ", " + y + "}";
+		return "Point2IL{" + x + ", " + y + "}";
 	}
 }

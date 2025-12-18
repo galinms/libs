@@ -1,84 +1,82 @@
-package com.yellog.vector.vector3;
+package com.yellog.point.vector3;
 
-public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
+public class Point3D extends Point3<Double> implements Comparable<Point3D> {
 	
-	public static final Vector3D vector0 = new Vector3D(0d, 0d, 0d);
-	
-	public Vector3D(double x, double y, double z) {
+	public Point3D(double x, double y, double z) {
 		super(x, y, z);
 	}
 	
-	public Vector3D(Vector3<Double> vec) {
+	public Point3D(Point3<Double> vec) {
 		super(vec);
 	}
 	
-	public Vector3D addX(double x) {
+	public Point3D addX(double x) {
 		setX(getX() + x);
 		return this;
 	}
 	
-	public Vector3D addY(double y) {
+	public Point3D addY(double y) {
 		setY(getY() + y);
 		return this;
 	}
 	
-	public Vector3D addZ(double z) {
+	public Point3D addZ(double z) {
 		setZ(getZ() + z);
 		return this;
 	}
 	
-	public Vector3D add(double x, double y, double z) {
+	public Point3D add(double x, double y, double z) {
 		return addX(x).addY(y).addZ(z);
 	}
 	
-	public Vector3D addX(Vector3D vec) {
+	public Point3D addX(Point3D vec) {
 		return addX(vec.getX());
 	}
 	
-	public Vector3D addY(Vector3D vec) {
+	public Point3D addY(Point3D vec) {
 		return addY(vec.getY());
 	}
 	
-	public Vector3D addZ(Vector3D vec) {
+	public Point3D addZ(Point3D vec) {
 		return addZ(vec.getZ());
 	}
 	
-	public Vector3D add(Vector3D vec) {
+	public Point3D add(Point3D vec) {
 		return addX(vec).addY(vec).addZ(vec);
 	}
 	
-	public Vector3D subX(double x) {
+	public Point3D subX(double x) {
 		setX(getX() - x);
 		return this;
 	}
 	
-	public Vector3D subY(double y) {
+	public Point3D subY(double y) {
 		setY(getY() - y);
 		return this;
 	}
 	
-	public Vector3D subZ(double z) {
+	public Point3D subZ(double z) {
 		setZ(getZ() - z);
 		return this;
 	}
 	
-	public Vector3D sub(double x, double y, double z) {
+	public Point3D sub(double x, double y, double z) {
 		return subX(x).subY(y).subZ(z);
 	}
 	
-	public Vector3D subX(Vector3D vec) {
+	public Point3D subX(Point3D vec) {
 		return subX(vec.getX());
 	}
 	
-	public Vector3D subY(Vector3D vec) {
+	public Point3D subY(Point3D vec) {
 		return subY(vec.getY());
 	}
 	
-	public Vector3D subZ(Vector3D vec) {
+	public Point3D subZ(Point3D vec) {
 		return subZ(vec.getZ());
 	}
 	
-	public Vector3D sub(Vector3D vec) {
+	public Point3D sub(Point3D vec) {
 		return subX(vec).subY(vec).subZ(vec);
 	}
 	
@@ -98,19 +96,19 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 		return moreX(x) && moreY(y) && moreZ(z);
 	}
 	
-	public boolean moreX(Vector3D vec) {
+	public boolean moreX(Point3D vec) {
 		return moreX(vec.getX());
 	}
 	
-	public boolean moreY(Vector3D vec) {
+	public boolean moreY(Point3D vec) {
 		return moreY(vec.getY());
 	}
 	
-	public boolean moreZ(Vector3D vec) {
+	public boolean moreZ(Point3D vec) {
 		return moreZ(vec.getZ());
 	}
 	
-	public boolean more(Vector3D vec) {
+	public boolean more(Point3D vec) {
 		return moreX(vec) && moreY(vec) && moreZ(vec);
 	}
 	
@@ -130,19 +128,19 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 		return lessX(x) && lessY(y) && lessZ(z);
 	}
 	
-	public boolean lessX(Vector3D vec) {
+	public boolean lessX(Point3D vec) {
 		return lessX(vec.getX());
 	}
 	
-	public boolean lessY(Vector3D vec) {
+	public boolean lessY(Point3D vec) {
 		return lessY(vec.getY());
 	}
 	
-	public boolean lessZ(Vector3D vec) {
+	public boolean lessZ(Point3D vec) {
 		return lessZ(vec.getZ());
 	}
 	
-	public boolean less(Vector3D vec) {
+	public boolean less(Point3D vec) {
 		return lessX(vec) && lessY(vec) && lessZ(vec);
 	}
 	
@@ -158,35 +156,39 @@ public class Vector3D extends Vector3<Double> implements Comparable<Vector3D> {
 		return Math.abs(z - getZ());
 	}
 	
-	public Vector3D compare(double x, double y, double z) {
-		return new Vector3D(compareX(x), compareY(y), compareZ(z));
+	public Point3D compare(double x, double y, double z) {
+		return new Point3D(compareX(x), compareY(y), compareZ(z));
 	}
 	
-	public double compareX(Vector3D vec) {
+	public double compareX(Point3D vec) {
 		return compareX(vec.getX());
 	}
 	
-	public double compareY(Vector3D vec) {
+	public double compareY(Point3D vec) {
 		return compareY(vec.getY());
 	}
 	
-	public double compareZ(Vector3D vec) {
+	public double compareZ(Point3D vec) {
 		return compareZ(vec.getZ());
 	}
 	
-	public Vector3D compare(Vector3D vec) {
-		return new Vector3D(compareX(vec), compareY(vec), compareZ(vec));
+	public Point3D compare(Point3D vec) {
+		return new Point3D(compareX(vec), compareY(vec), compareZ(vec));
 	}
 	
 	@Override
-	public int compareTo(Vector3D vec) {
+	public int compareTo(Point3D vec) {
 		var v = compare(vec);
 		return (int) (v.getX() + v.getY() + v.getZ());
 	}
+
+    public static Point3D point0() {
+        return new Point3D(0, 0, 0);
+    }
 	
 	@Override
 	public String toString() {
-		return "Vector3D{x = [" + getX() + "]; y = [" + getY() + "]; z = [" + getZ() + "]}";
+		return "Point3D{x = [" + getX() + "]; y = [" + getY() + "]; z = [" + getZ() + "]}";
 	}
 	
 }

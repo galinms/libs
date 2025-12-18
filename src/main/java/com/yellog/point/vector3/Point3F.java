@@ -1,119 +1,117 @@
-package com.yellog.vector.vector3;
+package com.yellog.point.vector3;
 
-public class Vector3F extends Vector3<Float> implements Comparable<Vector3F> {
+public class Point3F extends Point3<Float> implements Comparable<Point3F> {
 	
-	public static final Vector3F vector0 = new Vector3F(0f, 0f, 0f);
-	
-	public Vector3F(float x, float y, float z) {
+	public Point3F(float x, float y, float z) {
 		super(x, y, z);
 	}
 	
-	public Vector3F(Vector3<Float> vec) {
+	public Point3F(Point3<Float> vec) {
 		super(vec);
 	}
 	
-	public Vector3F addX(float x) {
+	public Point3F addX(float x) {
 		setX(getX() + x);
 		return this;
 	}
 	
-	public Vector3F addY(float y) {
+	public Point3F addY(float y) {
 		setY(getY() + y);
 		return this;
 	}
 	
-	public Vector3F addZ(float z) {
+	public Point3F addZ(float z) {
 		setZ(getZ() + z);
 		return this;
 	}
 	
-	public Vector3F add(float x, float y, float z) {
+	public Point3F add(float x, float y, float z) {
 		return addX(x).addY(y).addZ(z);
 	}
 	
-	public Vector3F addX(Vector3F vec) {
+	public Point3F addX(Point3F vec) {
 		return addX(vec.getX());
 	}
 	
-	public Vector3F addY(Vector3F vec) {
+	public Point3F addY(Point3F vec) {
 		return addY(vec.getY());
 	}
 	
-	public Vector3F addZ(Vector3F vec) {
+	public Point3F addZ(Point3F vec) {
 		return addZ(vec.getZ());
 	}
 	
-	public Vector3F add(Vector3F vec) {
+	public Point3F add(Point3F vec) {
 		return addX(vec).addY(vec).addZ(vec);
 	}
 	
-	public Vector3F subX(float x) {
+	public Point3F subX(float x) {
 		setX(getX() - x);
 		return this;
 	}
 	
-	public Vector3F subY(float y) {
+	public Point3F subY(float y) {
 		setY(getY() - y);
 		return this;
 	}
 	
-	public Vector3F subZ(float z) {
+	public Point3F subZ(float z) {
 		setZ(getZ() - z);
 		return this;
 	}
 	
-	public Vector3F sub(float x, float y, float z) {
+	public Point3F sub(float x, float y, float z) {
 		return subX(x).subY(y).subZ(z);
 	}
 	
-	public Vector3F subX(Vector3F vec) {
+	public Point3F subX(Point3F vec) {
 		return subX(vec.getX());
 	}
 	
-	public Vector3F subY(Vector3F vec) {
+	public Point3F subY(Point3F vec) {
 		return subY(vec.getY());
 	}
 	
-	public Vector3F subZ(Vector3F vec) {
+	public Point3F subZ(Point3F vec) {
 		return subZ(vec.getZ());
 	}
 	
-	public Vector3F sub(Vector3F vec) {
+	public Point3F sub(Point3F vec) {
 		return subX(vec).subY(vec).subZ(vec);
 	}
 	
-	public Vector3F mulX(float x) {
+	public Point3F mulX(float x) {
 		setX(getX()*x);
 		return this;
 	}
 	
-	public Vector3F mulY(float y) {
+	public Point3F mulY(float y) {
 		setY(getY()*y);
 		return this;
 	}
 	
-	public Vector3F mulZ(float z) {
+	public Point3F mulZ(float z) {
 		setZ(getZ()*z);
 		return this;
 	}
 	
-	public Vector3F mul(float x, float y, float z) {
+	public Point3F mul(float x, float y, float z) {
 		return mulX(x).mulY(y).mulZ(z);
 	}
 	
-	public Vector3F mulX(Vector3F vec) {
+	public Point3F mulX(Point3F vec) {
 		return mulX(vec.getX());
 	}
 	
-	public Vector3F mulY(Vector3F vec) {
+	public Point3F mulY(Point3F vec) {
 		return mulY(vec.getY());
 	}
 	
-	public Vector3F mulZ(Vector3F vec) {
+	public Point3F mulZ(Point3F vec) {
 		return mulZ(vec.getZ());
 	}
 	
-	public Vector3F mul(Vector3F vec) {
+	public Point3F mul(Point3F vec) {
 		return mulX(vec).mulY(vec).mulZ(vec);
 	}
 	
@@ -133,19 +131,19 @@ public class Vector3F extends Vector3<Float> implements Comparable<Vector3F> {
 		return moreX(x) && moreY(y) && moreZ(z);
 	}
 	
-	public boolean moreX(Vector3F vec) {
+	public boolean moreX(Point3F vec) {
 		return moreX(vec.getX());
 	}
 	
-	public boolean moreY(Vector3F vec) {
+	public boolean moreY(Point3F vec) {
 		return moreY(vec.getY());
 	}
 	
-	public boolean moreZ(Vector3F vec) {
+	public boolean moreZ(Point3F vec) {
 		return moreZ(vec.getZ());
 	}
 	
-	public boolean more(Vector3F vec) {
+	public boolean more(Point3F vec) {
 		return moreX(vec) && moreY(vec) && moreZ(vec);
 	}
 	
@@ -165,19 +163,19 @@ public class Vector3F extends Vector3<Float> implements Comparable<Vector3F> {
 		return lessX(x) && lessY(y) && lessZ(z);
 	}
 	
-	public boolean lessX(Vector3F vec) {
+	public boolean lessX(Point3F vec) {
 		return lessX(vec.getX());
 	}
 	
-	public boolean lessY(Vector3F vec) {
+	public boolean lessY(Point3F vec) {
 		return lessY(vec.getY());
 	}
 	
-	public boolean lessZ(Vector3F vec) {
+	public boolean lessZ(Point3F vec) {
 		return lessZ(vec.getZ());
 	}
 	
-	public boolean less(Vector3F vec) {
+	public boolean less(Point3F vec) {
 		return lessX(vec) && lessY(vec) && lessZ(vec);
 	}
 	
@@ -193,35 +191,39 @@ public class Vector3F extends Vector3<Float> implements Comparable<Vector3F> {
 		return Math.abs(z - getZ());
 	}
 	
-	public Vector3F compare(float x, float y, float z) {
-		return new Vector3F(compareX(x), compareY(y), compareZ(z));
+	public Point3F compare(float x, float y, float z) {
+		return new Point3F(compareX(x), compareY(y), compareZ(z));
 	}
 	
-	public float compareX(Vector3F vec) {
+	public float compareX(Point3F vec) {
 		return compareX(vec.getX());
 	}
 	
-	public float compareY(Vector3F vec) {
+	public float compareY(Point3F vec) {
 		return compareY(vec.getY());
 	}
 	
-	public float compareZ(Vector3F vec) {
+	public float compareZ(Point3F vec) {
 		return compareZ(vec.getZ());
 	}
 	
-	public Vector3F compare(Vector3F vec) {
-		return new Vector3F(compareX(vec), compareY(vec), compareZ(vec));
+	public Point3F compare(Point3F vec) {
+		return new Point3F(compareX(vec), compareY(vec), compareZ(vec));
 	}
 	
 	@Override
-	public int compareTo(Vector3F vec) {
+	public int compareTo(Point3F vec) {
 		var v = compare(vec);
 		return (int) (v.getX() + v.getY() + v.getZ());
 	}
+
+    public static Point3F point0() {
+        return new Point3F(0, 0, 0);
+    }
 	
 	@Override
 	public String toString() {
-		return "Vector3F{x = [" + getX() + "]; y = [" + getY() + "]; z = [" + getZ() + "]}";
+		return "Point3F{x = [" + getX() + "]; y = [" + getY() + "]; z = [" + getZ() + "]}";
 	}
 	
 }

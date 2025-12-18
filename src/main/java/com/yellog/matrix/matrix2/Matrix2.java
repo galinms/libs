@@ -1,25 +1,25 @@
 package com.yellog.matrix.matrix2;
 
-import com.yellog.vector.vector2.Vector2;
+import com.yellog.point.point2.Point2;
 
 public abstract class Matrix2 <T> {
 	
-	private final Vector2<T> x;
-	private final Vector2<T> y;
+	private final Point2<T> x;
+	private final Point2<T> y;
 	
-	public Matrix2(Vector2<T> x, Vector2<T> y) {
-		this.x = new Vector2<>(x);
-		this.y = new Vector2<>(y);
+	public Matrix2(Point2<T> x, Point2<T> y) {
+		this.x = new Point2<>(x);
+		this.y = new Point2<>(y);
 	}
 	
-	public Vector2<T> getX() {
-		return new Vector2<>(x);
+	public Point2<T> getX() {
+		return new Point2<>(x);
 	}
 	
-	public Vector2<T> getY() {
-		return new Vector2<>(y);
+	public Point2<T> getY() {
+		return new Point2<>(y);
 	}
 	
-	public abstract Vector2<T> apply(Vector2<T> v);
+	public abstract Point2<T> apply(Point2<T> v);
 	
 }

@@ -1,64 +1,64 @@
-package com.yellog.vector.vector2;
+package com.yellog.point.point2;
 
-public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
+public class Point2F extends Point2<Float> implements Comparable<Point2F> {
 
-	public Vector2F(float x, float y) {
+	public Point2F(float x, float y) {
 		super(x, y);
 	}
 	
-	public Vector2F(Vector2<Float> vec) {
+	public Point2F(Point2<Float> vec) {
 		super(vec);
 	}
 	
-	public Vector2F addX(float x) {
+	public Point2F addX(float x) {
 		setX(getX() + x);
 		return this;
 	}
 	
-	public Vector2F addY(float y) {
+	public Point2F addY(float y) {
 		setY(getY() + y);
 		return this;
 	}
 	
-	public Vector2F add(float x, float y) {
+	public Point2F add(float x, float y) {
 		return addX(x).addY(y);
 	}
 	
-	public Vector2F addX(Vector2F vec) {
+	public Point2F addX(Point2F vec) {
 		return addX(vec.getX());
 	}
 	
-	public Vector2F addY(Vector2F vec) {
+	public Point2F addY(Point2F vec) {
 		return addY(vec.getY());
 	}
 	
-	public Vector2F add(Vector2F vec) {
+	public Point2F add(Point2F vec) {
 		return addX(vec).addY(vec);
 	}
 	
-	public Vector2F subX(float x) {
+	public Point2F subX(float x) {
 		setX(getX() - x);
 		return this;
 	}
 	
-	public Vector2F subY(float y) {
+	public Point2F subY(float y) {
 		setY(getY() - y);
 		return this;
 	}
 	
-	public Vector2F sub(float x, float y) {
+	public Point2F sub(float x, float y) {
 		return subX(x).subY(y);
 	}
 	
-	public Vector2F subX(Vector2F vec) {
+	public Point2F subX(Point2F vec) {
 		return subX(vec.getX());
 	}
 	
-	public Vector2F subY(Vector2F vec) {
+	public Point2F subY(Point2F vec) {
 		return subY(vec.getY());
 	}
 	
-	public Vector2F sub(Vector2F vec) {
+	public Point2F sub(Point2F vec) {
 		return subX(vec).subY(vec);
 	}
 	
@@ -74,15 +74,15 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		return moreX(x) && moreY(y);
 	}
 	
-	public boolean moreX(Vector2F vec) {
+	public boolean moreX(Point2F vec) {
 		return moreX(vec.getX());
 	}
 	
-	public boolean moreY(Vector2F vec) {
+	public boolean moreY(Point2F vec) {
 		return moreY(vec.getY());
 	}
 	
-	public boolean more(Vector2F vec) {
+	public boolean more(Point2F vec) {
 		return moreX(vec) && moreY(vec);
 	}
 	
@@ -98,15 +98,15 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		return lessX(x) && lessY(y);
 	}
 	
-	public boolean lessX(Vector2F vec) {
+	public boolean lessX(Point2F vec) {
 		return lessX(vec.getX());
 	}
 	
-	public boolean lessY(Vector2F vec) {
+	public boolean lessY(Point2F vec) {
 		return lessY(vec.getY());
 	}
 	
-	public boolean less(Vector2F vec) {
+	public boolean less(Point2F vec) {
 		return lessX(vec) && lessY(vec);
 	}
 	
@@ -118,34 +118,34 @@ public class Vector2F extends Vector2<Float> implements Comparable<Vector2F> {
 		return Math.abs(y - getY());
 	}
 	
-	public Vector2F compare(float x, float y) {
-		return new Vector2F(compareX(x), compareY(y));
+	public Point2F compare(float x, float y) {
+		return new Point2F(compareX(x), compareY(y));
 	}
 	
-	public float compareX(Vector2F vec) {
+	public float compareX(Point2F vec) {
 		return compareX(vec.getX());
 	}
 	
-	public float compareY(Vector2F vec) {
+	public float compareY(Point2F vec) {
 		return compareY(vec.getY());
 	}
 	
-	public Vector2F compare(Vector2F vec) {
-		return new Vector2F(compareX(vec), compareY(vec));
+	public Point2F compare(Point2F vec) {
+		return new Point2F(compareX(vec), compareY(vec));
 	}
 
-    public static Vector2F vector0() {
-        return new Vector2F(0, 0);
+    public static Point2F point0() {
+        return new Point2F(0, 0);
     }
 	
 	@Override
-	public int compareTo(Vector2F vec) {
+	public int compareTo(Point2F vec) {
 		var v = compare(vec);
 		return (int) (v.getX() + v.getY());
 	}
 	
 	@Override
 	public String toString() {
-		return "Vector2F{x = [" + getX() + "]; y = [" + getY() + "]}";
+		return "Point2F{x = [" + getX() + "]; y = [" + getY() + "]}";
 	}
 }
