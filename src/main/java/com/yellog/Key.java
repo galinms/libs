@@ -18,7 +18,7 @@ public class Key implements KeyListener {
 	public final void keyTyped(KeyEvent e) {}
 	
 	public final void keyPressed(KeyEvent e) {
-		String str = e.paramString().split(",")[2].split("=")[1];
+		String str = KeyEvent.getKeyText(e.getKeyCode());
 		this.keysList.add(str);
 	}
 	
@@ -27,17 +27,17 @@ public class Key implements KeyListener {
 			if (this.keysList.size() == c.keysCount)
 				c.consumer.accept(new ArrayList<>(this.keysList));
 		}
-		String str = e.paramString().split(",")[2].split("=")[1];
+		String str = KeyEvent.getKeyText(e.getKeyCode());
 		this.keysList.remove(str);
 	}
 	
 	public static class Listener {
-		private int keysCount = 1;
+		private final int keysCount;
 		
 		private final Consumer<List<String>> consumer;
 		
 		public Listener(Consumer<List<String>> consumer) {
-			this.consumer = consumer;
+			this(consumer, 1);
 		}
 		
 		public Listener(Consumer<List<String>> consumer, int keysCount) {

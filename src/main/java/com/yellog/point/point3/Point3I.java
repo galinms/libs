@@ -1,4 +1,4 @@
-package com.yellog.point.vector3;
+package com.yellog.point.point3;
 
 public class Point3I extends Point3<Integer> implements Comparable<Point3I> {
 	

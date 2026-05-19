@@ -1,13 +1,62 @@
 package com.yellog;
 
+import com.google.gson.Gson;
 import com.yellog.point.point2.Point2D;
 import com.yellog.point.point2.Point2I;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 
 public final class Utils {
 
-    Utils() {
+    Utils() {}
+
+    public static final Gson gson = new Gson();
+
+    public static String toJson(Object o) {
+        return gson.toJson(o);
+    }
+
+    public static <T> Optional<T> fromJson(String str, Class<T> clazz) {
+        return Optional.ofNullable(gson.fromJson(str, clazz));
+    }
+
+    public static void printList(Object[] list) {
+        Objects.requireNonNull(list);
+        System.out.println("--------------------------------------");
+        System.out.println('[');
+        for (Object o : list) System.out.println(o);
+        System.out.println(']');
+        System.out.println("--------------------------------------");
+    }
+
+    public static void printList(List<?> list) {
+        Objects.requireNonNull(list);
+        System.out.println("--------------------------------------");
+        System.out.println('[');
+        for (Object o : list) System.out.println(o);
+        System.out.println(']');
+        System.out.println("--------------------------------------");
+    }
+
+    public static void printList(Map<?, ?> map) {
+        Objects.requireNonNull(map);
+        System.out.println("--------------------------------------");
+        System.out.println('[');
+        for (Object key : map.keySet()) System.out.println(key + ": " + map.get(key));
+        System.out.println(']');
+        System.out.println("--------------------------------------");
+    }
+
+    public static <T> boolean isListsContains(List<T> list1, List<T> list2) {
+        if (list1.size() != list2.size()) return false;
+        for (T t : list1) if (!list2.contains(t)) return false;
+        return true;
     }
 
     public static boolean xEquals(Object o1, Object o2, Object o3, Object o4) {
@@ -52,6 +101,36 @@ public final class Utils {
 
     public static void limit(Point2D vector, Point2D limitX, Point2D limitY) {
         vector.setX(limit(vector.getX(), limitX)).setY(limit(vector.getY(), limitY));
+    }
+
+    public static double minAbs(double x1, double x2) {
+        return Math.abs(x1) > Math.abs(x2) ? x2 : x1;
+    }
+
+    public static double maxAbs(double x1, double x2) {
+        return Math.abs(x1) > Math.abs(x2) ? x1 : x2;
+    }
+
+    public static char charAdd(char a, char b) {
+        return (char) (a + b);
+    }
+
+    public static char charSub(char a, char b) {
+        return (char) (a - b);
+    }
+
+    public static String codeString(String str, String key) {
+        int sizeK = key.length();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) sb.append(charAdd(str.charAt(i), key.charAt(i % sizeK)));
+        return sb.toString();
+    }
+
+    public static String decodeString(String str, String key) {
+        int sizeK = key.length();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) sb.append(charSub(str.charAt(i), key.charAt(i % sizeK)));
+        return sb.toString();
     }
 
     public static boolean isNumber(String s) {
@@ -146,6 +225,21 @@ public final class Utils {
     public static boolean isDouble(String s) {
         Type t = isFloatP(s);
         return isDoubleP(s) == Type.IN_LIMIT && (t == Type.LESS || t == Type.MORE);
+    }
+
+    public static String hash(String pass) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hashBytes = digest.digest(pass.getBytes());
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : hashBytes) {
+                String hex = Integer.toHexString(0xff & b);
+                if (hex.length() == 1) hexString.append('0');
+                hexString.append(hex);
+            }
+            return hexString.toString();
+        } catch (NoSuchAlgorithmException ignored) {}
+        return "";
     }
 
     public static Range range(int start, int end, int step) {

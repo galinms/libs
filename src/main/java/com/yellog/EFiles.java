@@ -1,9 +1,12 @@
 package com.yellog;
 
 import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.util.Optional;
 
 public final class EFiles {
 
@@ -38,6 +41,34 @@ public final class EFiles {
 
     public static File getProjectFile(String both) {
         return new File(getProjectFileAsURL(both).getPath());
+    }
+
+    public static void saveGson(File file, Object o) {
+        try (FileWriter fw = new FileWriter(file)) {
+            fw.write(Utils.toJson(o));
+            fw.flush();
+        } catch (IOException ignored) {}
+    }
+
+    public static void saveGson(String path, Object o) {
+        try (FileWriter fw = new FileWriter(path)) {
+            fw.write(Utils.toJson(o));
+            fw.flush();
+        } catch (IOException ignored) {}
+    }
+
+    public static <T> Optional<T> loadGson(File file, Class<T> clazz) {
+        try (FileReader fr = new FileReader(file)) {
+            return Optional.ofNullable(Utils.gson.fromJson(fr, clazz));
+        } catch (IOException ignored) {}
+        return Optional.empty();
+    }
+
+    public static <T> Optional<T> loadGson(String path, Class<T> clazz) {
+        try (FileReader fr = new FileReader(path)) {
+            return Optional.ofNullable(Utils.gson.fromJson(fr, clazz));
+        } catch (IOException ignored) {}
+        return Optional.empty();
     }
 
     public static File createFolder(File file) {

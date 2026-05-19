@@ -9,6 +9,55 @@ public class Point2I extends Point2<Integer> implements Comparable<Point2I> {
 	public Point2I(Point2<Integer> vec) {
 		super(vec);
 	}
+
+    public Point2I(int x1, int y1, int x2, int y2) {
+        this(x2 - x1, y2 - y1);
+    }
+
+    public Point2I(Point2I point1, Point2I point2) {
+        this(point2);
+        sub(point1);
+    }
+
+    public Point2I(double theta) {
+        this(1, 0);
+        setTheta(theta);
+    }
+
+    public double getTheta() {
+        return Math.atan2(getY0(), getX0());
+    }
+
+    public Point2I setTheta(double theta) {
+        double len = length();
+        set((int) (len * Math.cos(theta)), (int) (len * Math.sin(theta)));
+        return this;
+    }
+
+    public double getThetaDeg() {
+        return Math.toDegrees(getTheta());
+    }
+
+    public Point2I setThetaDeg(double theta) {
+        setTheta(Math.toRadians(theta));
+        return this;
+    }
+
+    public double length() {
+        int x = getX0();
+        int y = getY0();
+        return Math.sqrt(x*x + y*y);
+    }
+
+    public Point2I rotate(double theta) {
+        setTheta(getTheta() + theta);
+        return this;
+    }
+
+    public Point2I rotateDeg(double theta) {
+        setThetaDeg(getThetaDeg() + theta);
+        return this;
+    }
 	
 	public Point2I addX(int x) {
 		setX(getX()+x);

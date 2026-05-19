@@ -5,14 +5,15 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.util.Objects;
 
-public class Robot extends java.awt.Robot {
+public class ERobot extends java.awt.Robot {
+
 	private static final String[] serviceCommands = new String[] {
 			"enter", "ctrl", "shift", "alt", "tab", "caps", "backspace", "esc", "f1", "f2",
 			"f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12",
 			"insert", "print screen", "home", "scroll lock", "page up", "pause", "delete", "end", "page down", "left",
 			"down", "right", "up", "right shift" };
 	
-	public Robot() throws AWTException {}
+	public ERobot() throws AWTException {}
 	
 	public void mouseMove(int x, int y, boolean click, int button, double speed, long delay) {
 		Point mousePosition = MouseInfo.getPointerInfo().getLocation();

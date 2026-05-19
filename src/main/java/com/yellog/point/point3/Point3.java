@@ -1,4 +1,4 @@
-package com.yellog.point.vector3;
+package com.yellog.point.point3;
 
 import java.util.Objects;
 

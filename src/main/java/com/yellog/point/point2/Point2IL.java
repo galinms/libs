@@ -2,8 +2,8 @@ package com.yellog.point.point2;
 
 public class Point2IL extends Point2I {
 	
-	private Point2I limitX;
-	private Point2I limitY;
+	private final Point2I limitX = Point2I.point0();
+	private final Point2I limitY = Point2I.point0();
 	
 	public Point2IL(int x, int y, Point2I limitX, Point2I limitY) {
 		super(x, y);
@@ -11,7 +11,7 @@ public class Point2IL extends Point2I {
 		setLimitY0(limitY);
 	}
 	
-	public Point2IL(Point2IL vec, Point2I limitX, Point2I limitY) {
+	public Point2IL(Point2I vec, Point2I limitX, Point2I limitY) {
 		this(vec.getX(), vec.getY(), limitX, limitY);
 	}
 	
@@ -42,29 +42,29 @@ public class Point2IL extends Point2I {
 	}
 	
 	protected Point2I getLimitX0() {
-		if (limitX == null) limitX = new Point2I(point0());
+        if (limitX == null) return Point2I.point0();
 		return limitX;
 	}
 	
 	protected void setLimitX0(Point2I limit) {
-		this.getLimitX0().set(limit);
-		if (getLimitX0().getX() > getLimitX0().getY()) getLimitX0().set(point0());
+        if (limit.getX() > limit.getY()) limit = Point2I.point0();
+		this.limitX.set(limit);
 		this.setX0(getX());
 	}
 	
 	protected Point2I getLimitY0() {
-		if (limitY == null) limitY = new Point2I(point0());
+        if (limitY == null) return Point2I.point0();
 		return limitY;
 	}
 	
 	protected void setLimitY0(Point2I limit) {
-		this.getLimitY0().set(limit);
-		if (getLimitY0().getX() > getLimitY0().getY()) getLimitY0().set(point0());
+        if (limit.getX() > limit.getY()) limit = Point2I.point0();
+		this.limitY.set(limit);
 		this.setY0(getY());
 	}
 	
 	public boolean limitedX() {
-		return getLimitX().getY() - getLimitX().getX() != 0;
+		return getLimitX0().getY() - getLimitX0().getX() != 0;
 	}
 	
 	public boolean limitedY() {

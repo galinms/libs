@@ -13,6 +13,11 @@ public class EFile extends File {
 	public EFile(String parent, String child) {
 		this(parent + "\\" + child);
 	}
+
+    public EFile(File parent, String child) {
+        super(parent, child);
+        create();
+    }
 	
 	private EFile create() {
 		if (!this.exists()) {
