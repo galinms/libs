@@ -1,6 +1,6 @@
 package com.yellog;
 
-public class TimeCounter extends AbstractTimer<Long> {
+public class TimeCounter extends AbstractCounter<Long> {
 
     public TimeCounter() {
         super(System.currentTimeMillis());
@@ -11,18 +11,21 @@ public class TimeCounter extends AbstractTimer<Long> {
         setData(newData);
     }
 
+    @Override
+    public Long add(Long newData) {
+        long last = getData();
+        setData(last + newData);
+        return last;
+    }
+
     public void reload() {
         reload(System.currentTimeMillis());
     }
 
-    public Long time(Long newData) {
-        long delta = newData - getData();
+    public long time() {
+        long delta = System.currentTimeMillis() - getData();
         reload();
         return delta;
-    }
-
-    public long time() {
-        return time(System.currentTimeMillis());
     }
 
     public void print() {
