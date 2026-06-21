@@ -84,6 +84,10 @@ public class Point2I extends Point2<Integer> implements Comparable<Point2I> {
 	public Point2I add(Point2I vec) {
 		return addX(vec).addY(vec);
 	}
+
+	public Point2I add(int a) {
+		return add(a, a);
+	}
 	
 	public Point2I subX(int x) {
 		setX(getX()-x);
@@ -109,6 +113,10 @@ public class Point2I extends Point2<Integer> implements Comparable<Point2I> {
 	
 	public Point2I sub(Point2I vec) {
 		return subX(vec).subY(vec);
+	}
+
+	public Point2I sub(int a) {
+		return sub(a, a);
 	}
 
     public Point2I mulX(int x) {
@@ -137,6 +145,9 @@ public class Point2I extends Point2<Integer> implements Comparable<Point2I> {
         return mulX(vec).mulY(vec);
     }
 
+	public Point2I mul(int a) {
+		return mul(a, a);
+	}
 
     public Point2I divX(int x) {
         setX(getX()/x);
@@ -163,6 +174,10 @@ public class Point2I extends Point2<Integer> implements Comparable<Point2I> {
     public Point2I div(Point2I vec) {
         return divX(vec).divY(vec);
     }
+
+	public Point2I div(int a) {
+		return div(a, a);
+	}
 	
 	public boolean moreX(int x) {
 		return getX() < x;
@@ -255,6 +270,14 @@ public class Point2I extends Point2<Integer> implements Comparable<Point2I> {
     public double distance(Point2I point2) {
         return Math.sqrt(Math.pow(getX() - point2.getX(), 2) + Math.pow(getY() - point2.getY(), 2));
     }
+
+	public boolean isInArea(Point2I point1, Point2I point2) {
+		return point1.moreA(this) && point2.lessA(this);
+	}
+
+	public boolean isInAreaSum(Point2I position, Point2I size) {
+		return position.moreA(this) && getX() < position.getX() + size.getX() && getY() < position.getY() + size.getY();
+	}
 
     public static Point2I point0() {
         return new Point2I(0, 0);

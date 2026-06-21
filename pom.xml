@@ -27,4 +27,14 @@
         </plugins>
     </build>
 
+    <dependencies>
+        <dependency>
+            <groupId>com.yellog</groupId>
+            <artifactId>gson</artifactId>
+            <version>1</version>
+            <scope>system</scope>
+            <systemPath>C:/test/libs_jar/gson.jar</systemPath>
+        </dependency>
+    </dependencies>
+
 </project>

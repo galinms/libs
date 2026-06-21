@@ -143,6 +143,10 @@ public class Point2D extends Point2<Double> implements Comparable<Point2D> {
 		return addX(vec).addY(vec);
 	}
 
+    public Point2D add(int a) {
+        return add(a, a);
+    }
+
     public Point2D addAbs(Point2D vec) {
         return addAbsX(vec).addY(vec);
     }
@@ -195,6 +199,10 @@ public class Point2D extends Point2<Double> implements Comparable<Point2D> {
 		return subX(vec).subY(vec);
 	}
 
+    public Point2D sub(int a) {
+        return sub(a, a);
+    }
+
     public Point2D subAbs(Point2D vec) {
         return subAbsX(vec).subAbsY(vec);
     }
@@ -229,6 +237,10 @@ public class Point2D extends Point2<Double> implements Comparable<Point2D> {
         return mulX(vec).mulY(vec);
     }
 
+    public Point2D mul(int a) {
+        return mul(a, a);
+    }
+
     public Point2D divX(double x) {
         setX0(getX0()/x);
         return this;
@@ -257,6 +269,10 @@ public class Point2D extends Point2<Double> implements Comparable<Point2D> {
 
     public Point2D div(Point2D vec) {
         return divX(vec).divY(vec);
+    }
+
+    public Point2D div(int a) {
+        return div(a, a);
     }
 
     public double getDiameter() {

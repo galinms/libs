@@ -26,6 +26,18 @@ public final class Utils {
         return Optional.ofNullable(gson.fromJson(str, clazz));
     }
 
+    public static int numberLength(double i) {
+        return String.valueOf(i).length();
+    }
+
+    public static double range(double a, Point2D point) {
+        return point.getX() + a*(point.getY() - point.getX());
+    }
+
+    public static double range(double a, Point2I point) {
+        return point.getX() + a*(point.getY() - point.getX());
+    }
+
     public static void printList(Object[] list) {
         Objects.requireNonNull(list);
         System.out.println("--------------------------------------");
@@ -64,13 +76,11 @@ public final class Utils {
     }
 
     public static double cast(double num, Point2D scale1, Point2D scale2) {
-        num = limit(num, scale1);
-        return limit(castWithoutLimit(num, scale1, scale2), scale2);
+        return limit(castWithoutLimit(limit(num, scale1), scale1, scale2), scale2);
     }
 
-    public static double cast(int num, Point2I scale1, Point2I scale2) {
-        num = limit(num, scale1);
-        return limit(castWithoutLimit(num, scale1, scale2), scale2);
+    public static int cast(int num, Point2I scale1, Point2I scale2) {
+        return limit(castWithoutLimit(limit(num, scale1), scale1, scale2), scale2);
     }
 
     public static double castWithoutLimit(double num, Point2D scale1, Point2D scale2) {
@@ -78,7 +88,7 @@ public final class Utils {
     }
 
     public static int castWithoutLimit(int num, Point2I scale1, Point2I scale2) {
-        return ((num - scale1.getX()) / (scale1.getY() - scale1.getX())) * (scale2.getY() - scale2.getX()) + scale2.getX();
+        return (int) (((double) (num - scale1.getX()) / (scale1.getY() - scale1.getX())) * (scale2.getY() - scale2.getX()) + scale2.getX());
     }
 
     public static double limit(double num, Point2D limit) {
